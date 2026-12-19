@@ -14,6 +14,7 @@
   max-width: 100%;
 }
 
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: 'Cairo', sans-serif;
   background: #8a95a8;
@@ -540,6 +541,34 @@ body.pdf-capture .divider {
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
 
+
+/* مسافات أصغر بين الأقسام والعناصر */
+body.pdf-capture .fgrid { gap: 3px 10px !important; }
+body.pdf-capture .field { gap: 1px !important; }
+body.pdf-capture .sec { margin-top: 5px !important; margin-bottom: 0 !important; height: 21px !important; line-height: 18px !important; }
+body.pdf-capture .fi { min-height: 21px !important; height: 21px !important; line-height: 19px !important; }
+body.pdf-capture textarea.fi { min-height: 40px !important; height: 40px !important; line-height: 1.4 !important; }
+body.pdf-capture .opt, body.pdf-capture .ptile { min-height: 21px !important; height: 21px !important; }
+body.pdf-capture .greeting { margin-top: 3px !important; margin-bottom: 2px !important; }
+body.pdf-capture .divider { margin: 3px 0 !important; }
+body.pdf-capture .decl-sig { margin-top: 5px !important; }
+body.pdf-capture .sig-box { min-height: 110px !important; height: 110px !important; }
+body.pdf-capture #sigCanvas { height: 100px !important; }
+
+@media print {
+/* مسافات أصغر بين الأقسام والعناصر */
+.fgrid { gap: 3px 10px !important; }
+.field { gap: 1px !important; }
+.sec { margin-top: 5px !important; margin-bottom: 0 !important; height: 21px !important; line-height: 18px !important; }
+.fi { min-height: 21px !important; height: 21px !important; line-height: 19px !important; }
+textarea.fi { min-height: 40px !important; height: 40px !important; line-height: 1.4 !important; }
+.opt, .ptile { min-height: 21px !important; height: 21px !important; }
+.greeting { margin-top: 3px !important; margin-bottom: 2px !important; }
+.divider { margin: 3px 0 !important; }
+.decl-sig { margin-top: 5px !important; }
+.sig-box { min-height: 110px !important; height: 110px !important; }
+#sigCanvas { height: 100px !important; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -890,12 +919,36 @@ async function generateA4Pdf(download=true){
       scrollX:0,
       scrollY:0,
       onclone:(doc)=>{
-        // أسماء التذييل تُرسم نصًا عاديًا في نسخة PDF، لأن html2canvas يقص النص داخل خانات الإدخال
-        doc.querySelectorAll('input.ft-inp').forEach(inp=>{
+        // كل خانات الكتابة تُرسم نصًا عاديًا في نسخة PDF، لأن html2canvas يقص النص داخل خانات الإدخال على الآيفون
+        const SEP=String.fromCharCode(0xA0,0x200F)+'/'+String.fromCharCode(0x200F,0xA0);
+        doc.querySelectorAll('input.ft-inp, input.meta-inp, input.fi, textarea.fi').forEach(inp=>{
+          const type=(inp.getAttribute('type')||'text').toLowerCase();
+          if(['radio','checkbox','hidden','file'].includes(type)) return;
+          const cs=doc.defaultView.getComputedStyle(inp);
+          if(cs.display==='none') return;
+          const isArea=inp.tagName==='TEXTAREA';
+          const h=inp.getBoundingClientRect().height;
+          let val=inp.value||'';
+          if(type==='date' && val){
+            try{ val=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date(val+'T12:00:00')).replace(/\s*م$/,'')+'م'; }
+            catch(e){ const p=val.split('-'); val=[+p[2],+p[1],p[0]].join(SEP)+'م'; }
+          }
           const d=doc.createElement('div');
           d.className=inp.className;
-          d.textContent=inp.value;
-          d.style.height='auto'; d.style.lineHeight='1.5'; d.style.border='none'; d.style.background='transparent'; d.style.overflow='visible';
+          if(inp.id) d.id=inp.id;
+          d.textContent = val || (type==='date' ? '' : (inp.getAttribute('placeholder')||''));
+          if(!val) d.style.color='#9aa3ad';
+          const imp=(k,v)=>d.style.setProperty(k,v,'important');
+          imp('box-sizing','border-box');
+          imp('height',h+'px'); imp('min-height',h+'px');
+          imp('overflow','hidden');
+          imp('text-align',cs.textAlign);
+          imp('direction',cs.direction);
+          if(isArea){ imp('white-space','pre-wrap'); imp('line-height','1.4'); imp('padding-top','4px'); }
+          else{
+            const inner=h-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-parseFloat(cs.borderTopWidth)-parseFloat(cs.borderBottomWidth);
+            imp('white-space','nowrap'); imp('line-height',Math.max(inner,10)+'px'); imp('padding-top','0'); imp('padding-bottom','0');
+          }
           inp.replaceWith(d);
         });
         try{
@@ -909,7 +962,7 @@ async function generateA4Pdf(download=true){
     });
     const { jsPDF } = window.jspdf;
     const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
-    pdf.setProperties({title:'استمارة متابعة إنهاء المناهج الدراسية',subject:'hajfar-v2',creator:'rasmcom'});
+    pdf.setProperties({title:'استمارة متابعة إنهاء المناهج الدراسية',subject:'hajfar-v3',creator:'rasmcom'});
     const width=210, height=297;
     pdf.addImage(rendered.toDataURL('image/jpeg',0.95),'JPEG',0,0,width,height,undefined,'FAST');
     if(linkBox){
