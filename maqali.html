@@ -503,7 +503,10 @@ async function buildA4Pdf(download){
   if(link && link.getAttribute('href') && link.offsetParent!==null){
     const tr=target.getBoundingClientRect(), lr=link.getBoundingClientRect();
     const sx=width/tr.width, sy=height/tr.height;
-    pdf.link((lr.left-tr.left)*sx,(lr.top-tr.top)*sy,lr.width*sx,lr.height*sy,{url:link.href});
+    // jsPDF يكتب مستطيل الرابط مقلوبًا (الأعلى قبل الأسفل) فيتجاهله عارض PDF في الآيفون؛
+    // تمرير الارتفاع بالسالب من الحافة السفلية يجعل المستطيل بالترتيب الصحيح [يسار أسفل يمين أعلى].
+    const lx=(lr.left-tr.left)*sx, ly=(lr.top-tr.top)*sy, lw=lr.width*sx, lh=lr.height*sy, pad=1;
+    pdf.link(lx-pad, ly+lh+pad, lw+2*pad, -(lh+2*pad), {url:link.href});
   }
 
   if(download){
