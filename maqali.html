@@ -480,9 +480,21 @@ async function generateA4Pdf(download=true){
 async function buildA4Pdf(download){
   const target=document.getElementById('sheet');
   const scale=Math.max(2,window.devicePixelRatio||1);
+  // موضع الرابط يُقاس من النسخة التي تتحول إلى صورة PDF نفسها، لا من الشاشة:
+  // الآيفون يكبّر الخط على الشاشة فيختلف موضع الرابط عن موضعه في الصورة.
+  let linkBox=null;
   const rendered=await html2canvas(target,{
     scale,
     useCORS:true,
+    onclone:(doc)=>{
+      try{
+        const t=doc.getElementById('sheet'), l=doc.getElementById('proofLink');
+        if(t && l && l.getAttribute('href') && l.getClientRects().length){
+          const tr=t.getBoundingClientRect(), lr=l.getBoundingClientRect();
+          linkBox={x:(lr.left-tr.left)/tr.width, y:(lr.top-tr.top)/tr.height, w:lr.width/tr.width, h:lr.height/tr.height, url:l.href};
+        }
+      }catch(e){}
+    },
     backgroundColor:'#ffffff',
     logging:false,
     windowWidth:target.scrollWidth,
@@ -499,14 +511,11 @@ async function buildA4Pdf(download){
   pdf.addImage(imgData,'JPEG',0,0,width,height,undefined,'FAST');
 
   // جعل رابط إثبات الإنجاز قابلاً للضغط داخل ملف PDF
-  const link=document.getElementById('proofLink');
-  if(link && link.getAttribute('href') && link.offsetParent!==null){
-    const tr=target.getBoundingClientRect(), lr=link.getBoundingClientRect();
-    const sx=width/tr.width, sy=height/tr.height;
+  if(linkBox){
     // jsPDF يكتب مستطيل الرابط مقلوبًا (الأعلى قبل الأسفل) فيتجاهله عارض PDF في الآيفون؛
     // تمرير الارتفاع بالسالب من الحافة السفلية يجعل المستطيل بالترتيب الصحيح [يسار أسفل يمين أعلى].
-    const lx=(lr.left-tr.left)*sx, ly=(lr.top-tr.top)*sy, lw=lr.width*sx, lh=lr.height*sy, pad=1;
-    pdf.link(lx-pad, ly+lh+pad, lw+2*pad, -(lh+2*pad), {url:link.href});
+    const lx=linkBox.x*width, ly=linkBox.y*height, lw=linkBox.w*width, lh=linkBox.h*height, pad=1.5;
+    pdf.link(lx-pad, ly+lh+pad, lw+2*pad, -(lh+2*pad), {url:linkBox.url});
   }
 
   if(download){
