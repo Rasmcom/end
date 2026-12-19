@@ -20,17 +20,17 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 12px 8px;
+  padding: 0 0 16px;
   min-height: 100vh;
   overflow-x: hidden; 
 }
+.sheet-wrap { width: 100%; overflow-x: auto; padding: 14px 12px 0; -webkit-overflow-scrolling: touch; }
 
 /* ══ RESPONSIVE A4 CONTAINER ══ */
 .a4 {
-  width: 100%;
-  max-width: 210mm; 
-  min-height: 297mm; 
-  height: auto;
+  width: 210mm;
+  min-width: 210mm;
+  height: 297mm;
   position: relative; 
   overflow: hidden;
   box-shadow: 0 16px 48px rgba(0,0,0,0.45);
@@ -69,7 +69,7 @@ body {
 .oh-text { flex:1; display:flex; flex-direction:column; align-items:flex-start; }
 .meta-inp.oh { text-align:right; margin:0; max-width:100%; width:100%; padding:0 2px; line-height:1.45; font-size:8.5pt; }
 .meta-inp.oh.lg { font-size:9pt; font-weight:900; }
-.yamal-logo { height:15mm; width:auto; max-width:42mm; object-fit:contain; display:block; }
+.yamal-logo { height:17mm; width:auto; max-width:30mm; object-fit:contain; display:block; }
 
 /* ══ TITLE ══ */
 .title-block { text-align: center; margin: 2px 0 1px; }
@@ -278,8 +278,8 @@ textarea.fi { resize: vertical; min-height: 22px; }
 
 /* ══ BUTTONS ══ */
 .actions {
-  display:flex; justify-content:center; gap:10px; flex-wrap: wrap;
-  margin-top:12px; flex-shrink:0; width: 100%;
+  display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap: wrap;
+  padding:12px 10px; flex-shrink:0; width: 100%; background:#fff; border-bottom:1px solid #e2e8f0;
 }
 .btn {
   font-family:'Cairo',sans-serif; font-size:13px; font-weight:700;
@@ -304,20 +304,10 @@ textarea.fi { resize: vertical; min-height: 22px; }
 /* =========================================
    📱 RESPONSIVE MEDIA QUERIES (Mobile & Tablet) 
    ========================================= */
-@media screen and (max-width: 768px) {
-  body { padding: 10px 5px; }
-  .a4-body { padding: 8mm 6mm; }
-  .fgrid { grid-template-columns: 1fr; gap: 4px; }
-  .decl-sig { grid-template-columns: 1fr; gap: 8px; }
-  .title-main { font-size: 14pt; }
-  .title-sub { font-size: 9pt; }
-  .greeting { font-size: 7.5pt; }
-  .sec { font-size: 8.5pt; padding: 4px 9px; }
-  .lbl { font-size: 8pt !important; }
-  .fi { font-size: 8.5pt; min-height: 24px; }
-  .prog-row .ptile { flex: 1 1 45%; }
-  .btm-footer { flex-direction: column; align-items: center; gap: 10px; }
-  .ftperson { align-items: center !important; }
+@media screen and (max-width: 900px) {
+  .actions { position: sticky; top: 0; z-index: 20; background: #fff; padding: 10px; margin: 0; border-bottom: 1px solid #e2e8f0; }
+  .sheet-wrap { padding: 10px 0 0; }
+  .a4 { box-shadow: none; }
 }
 
 /* =========================================
@@ -433,6 +423,7 @@ textarea.fi { resize: vertical; min-height: 22px; }
   }
   
   .actions, .brand-banner { display: none !important; }
+  .sheet-wrap { padding: 0 !important; margin: 0 !important; overflow: visible !important; width: auto !important; }
   /* عند وجود رابط: يُطبع الرابط نفسه (قابلاً للضغط في PDF) بدل خانة الإدخال */
   .has-link #proofUrl { display: none !important; }
   .proof-link { margin-top: 0 !important; padding: 2px 6px !important; border: 1px solid #b8c4ce !important; border-radius: 4px !important; background: rgba(255,255,255,0.82) !important; color: #0a5fb4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -446,6 +437,18 @@ textarea.fi { resize: vertical; min-height: 22px; }
 </head>
 <body>
 
+<div class="actions">
+  <button class="btn btn-g" onclick="doPrint()">🖨️ طباعة A4</button>
+  <button class="btn btn-d" onclick="doPrint()">📄 تصدير PDF</button>
+  <button class="btn btn-r" onclick="resetAll()">🔄 مسح البيانات</button>
+  <div class="term-switch" role="radiogroup" aria-label="الفصل الدراسي">
+    <span class="term-lbl">الفصل الدراسي:</span>
+    <label><input type="radio" name="termPick" value="الأول" onchange="setTerm(this.value)"><span class="opt-t">الأول</span></label>
+    <label><input type="radio" name="termPick" value="الثاني" onchange="setTerm(this.value)"><span class="opt-t">الثاني</span></label>
+  </div>
+</div>
+
+<div class="sheet-wrap">
 <div class="a4">
   <img class="a4-bg" id="bgImg" src="background.jpg" alt="الخلفية">
   
@@ -618,26 +621,9 @@ textarea.fi { resize: vertical; min-height: 22px; }
 
   </div><!-- /a4-body -->
 </div><!-- /a4 -->
+</div><!-- /sheet-wrap -->
 
-<!-- BRANDING -->
-<div class="brand-banner">
-  <img class="brand-logo" id="logoImg" src="logo.png" alt="رسم للتصميم">
-  <div class="brand-text">
-    هذا النموذج إهداء من<br>
-    <a href="https://rasmcom.com/" target="_blank">رسم للتصميم والخدمات التعليمية</a>
-  </div>
-</div>
 
-<div class="actions">
-  <button class="btn btn-g" onclick="doPrint()">🖨️ طباعة A4</button>
-  <button class="btn btn-d" onclick="doPrint()">📄 تصدير PDF</button>
-  <button class="btn btn-r" onclick="resetAll()">🔄 مسح البيانات</button>
-  <div class="term-switch" role="radiogroup" aria-label="الفصل الدراسي">
-    <span class="term-lbl">الفصل الدراسي:</span>
-    <label><input type="radio" name="termPick" value="الأول" onchange="setTerm(this.value)"><span class="opt-t">الأول</span></label>
-    <label><input type="radio" name="termPick" value="الثاني" onchange="setTerm(this.value)"><span class="opt-t">الثاني</span></label>
-  </div>
-</div>
 
 <script>
 // ── Grades Logic (Multi-select Checkboxes) ──
