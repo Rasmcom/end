@@ -2,789 +2,316 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>استمارة متابعة إنهاء المناهج - ابتدائية المقالي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>استمارة متابعة المناهج ابتدائية المقالي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* ══ RESET & OVERFLOW PREVENTION ══ */
-*, *::before, *::after { 
-  box-sizing: border-box; 
-  margin: 0; 
-  padding: 0; 
-  max-width: 100%;
+:root{
+  --page-w:210mm;
+  --page-h:297mm;
+  --top-band-h:9mm;
+  --bottom-band-h:12.5mm;
+  --page-pad-x:8mm;
+  --text:#13283f;
+  --green:#145a32;
+  --gold:#c8971a;
+  --line:#d8e0ea;
+  --muted:#eef3f8;
 }
-
-body {
-  font-family: 'Cairo', sans-serif;
-  background: #8a95a8;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px 12px 8px;
-  min-height: 100vh;
-  overflow-x: hidden; 
-}
-
-/* ══ RESPONSIVE A4 CONTAINER ══ */
-.a4 {
-  width: 100%;
-  max-width: 210mm; 
-  min-height: 297mm; 
-  height: auto;
-  position: relative; 
-  overflow: hidden;
-  box-shadow: 0 16px 48px rgba(0,0,0,0.45);
-  background: #fff; 
-  flex-shrink: 0;
-  margin: 0 auto;
-}
-.a4-bg {
-  position: absolute; 
-  top: 0; left: 0; right: 0; bottom: 0;
-  width: 100%; height: 100%;
-  object-fit: fill;
-  z-index: 0;
-}
-.a4-body {
-  position: relative; z-index: 2;
-  padding: 15mm 13mm 9mm 13mm;
-  height: 100%;
-  display: flex; flex-direction: column;
-}
-
-/* ══ TOP META ══ */
-.top-meta { text-align: center; margin-bottom: 2px; }
-.meta-inp {
-  font-family: 'Cairo', sans-serif;
-  font-size: 9pt; font-weight: 700; color: #0a2440;
-  border: none; background: transparent;
-  padding: 1px 4px; text-align: center; direction: rtl;
-  display: block; margin: 0 auto 1px auto; width: 100%;
-  max-width: 80%;
-}
-.meta-inp.lg { font-size: 9.5pt; font-weight: 900; max-width: 90%; }
-.meta-inp:focus { outline: none; background: rgba(255,250,220,0.55); border-radius: 3px; }
-
-/* ══ TITLE ══ */
-.title-block { text-align: center; margin: 2px 0 1px; }
-.title-main {
-  font-family: 'Cairo', sans-serif;
-  font-size: 16.5pt; font-weight: 900; color: #0a2440;
-  display: block; line-height: 1.2;
-}
-.title-sub {
-  font-family: 'Cairo', sans-serif;
-  font-size: 9.5pt; font-weight: 700; color: #145a32;
-  display: block; margin-top: 1px;
-}
-
-/* ══ DIVIDER ══ */
-.divider {
-  height: 2px; border-radius: 2px; margin: 2px 0;
-  background: linear-gradient(to left, transparent, #145a32 25%, #c8971a 50%, #145a32 75%, transparent);
-  flex-shrink: 0;
-}
-
-/* ══ GREETING ══ */
-.greeting {
-  font-family: 'Cairo', sans-serif;
-  font-size: 6.9pt; font-weight: 500; line-height: 1.45; color: #3a2800;
-  background: rgba(255,252,232,0.88); border-right: 3px solid #c8971a;
-  padding: 3px 7px; border-radius: 0 4px 4px 0;
-  margin-bottom: 2px; flex-shrink: 0;
-}
-
-/* ══ SECTION HEADER ══ */
-.sec {
-  grid-column: 1/-1;
-  font-family: 'Cairo', sans-serif;
-  font-size: 7.5pt; font-weight: 800; color: #fff;
-  background: linear-gradient(135deg, #0a2440 0%, #1a4a7a 100%);
-  padding: 2px 9px; border-radius: 4px;
-  display: flex; align-items: center; gap: 6px;
-}
-.sec::before {
-  content: ''; width: 2.5px; height: 11px;
-  background: #f0c84a; border-radius: 2px; flex-shrink: 0;
-}
-
-/* ══ MAIN GRID ══ */
-.fgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr; 
-  gap: 1.5px 9px; 
-  flex: 1; min-height: 0;
-}
-.full { grid-column: 1/-1; }
-
-/* ══ FIELD ══ */
-.field { display: flex; flex-direction: column; gap: 1px; width: 100%; }
-.field > .lbl {
-  font-family: 'Cairo', sans-serif;
-  font-size: 6.8pt; font-weight: 700; color: #1a2a40;
-}
-.req { color: #dc2626; }
-
-/* ══ INPUTS ══ */
-.fi {
-  font-family: 'Cairo', sans-serif;
-  font-size: 7.2pt; font-weight: 500; color: #0a1a30;
-  background: rgba(255,255,255,0.82);
-  border: 1px solid #b8c4ce; border-radius: 4px;
-  padding: 2px 6px; width: 100%; min-height: 20px; direction: rtl;
-}
-.fi:focus { outline: none; border-color: #145a32; background: #fff; }
-textarea.fi { resize: vertical; min-height: 22px; }
-
-/* ══ OPTION PILLS ══ */
-.opts { display: flex; flex-wrap: wrap; gap: 2px; width: 100%; }
-.opt {
-  display: flex; align-items: center; gap: 3px; flex-grow: 1; justify-content: center;
-  font-family: 'Cairo', sans-serif; font-size: 6.8pt; font-weight: 600;
-  background: rgba(255,255,255,0.82); border: 1px solid #ccc; border-radius: 4px;
-  padding: 1.5px 6px; cursor: pointer; user-select: none; white-space: nowrap;
-}
-.opt input { display: none; }
-.dot {
-  width: 11px; height: 11px;
-  border: 1.5px solid #aaa; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.opt.cb .dot { border-radius: 3px; }
-.opt input:checked ~ .dot { background: #145a32; border-color: #145a32; }
-.opt input:checked ~ .dot::after { content:'✓'; color:#fff; font-size:6.5px; font-weight:900; }
-.opt:has(input:checked) { border-color:#145a32; background:rgba(226,247,234,0.92); }
-
-/* ══ PROGRESS TILES ══ */
-.prog-row { display: flex; gap: 3px; width: 100%; flex-wrap: wrap; }
-.ptile {
-  flex: 1 1 20%; cursor: pointer; user-select: none;
-  background: rgba(255,255,255,0.82); border: 1px solid #ccc; border-radius: 4px;
-  padding: 4px 4px; min-width: 60px;
-  display: flex; align-items: center; justify-content: center; gap: 4px;
-}
-.ptile input { display:none; }
-.pnum {
-  font-family:'Cairo',sans-serif;
-  font-size:8pt; font-weight:900; color:#888;
-}
-.plbl { 
-  font-family:'Cairo',sans-serif; font-size:8pt; color:#666; font-weight:700;
-}
-.ptile:has(input:checked) { border-color:#145a32; background:rgba(226,247,234,0.92); }
-.ptile:has(input:checked) .pnum, .ptile:has(input:checked) .plbl { color:#145a32; }
-
-/* ══ YES/NO ══ */
-.yn { display:flex; gap:4px; width: 100%; }
-.yn .opt { flex:1; justify-content:center; }
-
-/* ══ DECLARATION + SIGNATURE ══ */
-.decl-sig {
-  grid-column: 1/-1;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 5px; align-items: stretch;
-}
-.decl-col {
-  font-family:'Cairo',sans-serif;
-  font-size:6.8pt; font-weight:600; line-height:1.6; color:#14532d;
-  background:rgba(240,253,244,0.92);
-  border:1.5px solid #86efac; border-radius:5px;
-  padding:5px 8px;
-  display:flex; flex-direction:column; justify-content:space-between;
-}
-.decl-date {
-  font-family:'Cairo',sans-serif;
-  font-size:6.8pt; font-weight:700; color:#0a2440;
-  margin-top:4px; padding-top:3px; border-top:1px dashed #86efac;
-}
-.sig-col { display:flex; flex-direction:column; gap:2px; }
-.sig-col-lbl {
-  font-family:'Cairo',sans-serif;
-  font-size:6.8pt; font-weight:800; color:#1a2a40; text-align:center;
-}
-.sig-box {
-  flex:1; min-height:90px; width: 100%; /* تم تكبير المربع في العرض */
-  background:rgba(255,255,255,0.9);
-  border:2px solid #b8c4ce; border-radius:5px;
-  display:flex; flex-direction:column; overflow:hidden;
-}
-.sig-tabs-row {
-  display:flex; border-bottom:1px solid #e0e6eb;
-  background:rgba(248,250,252,0.9);
-}
-.stab {
-  flex:1; padding:4px 0; text-align:center;
-  font-family:'Cairo',sans-serif; font-size:6.5pt; font-weight:700;
-  border:none; background:transparent; cursor:pointer; color:#666;
-}
-.stab.on { background:#145a32; color:#fff; }
-#sigCanvas {
-  width: 100%; height: 75px; /* تم تكبير مساحة الرسم */
-  background: #fff; cursor: crosshair; touch-action: none; display: block;
-}
-#sigText {
-  font-family:'Cairo',sans-serif; font-size:13px; font-weight:700;
-  text-align:center; border:none; outline:none; display:none;
-  padding:6px; width:100%; background:#fff; direction:rtl; flex:1;
-}
-.sig-clr-row {
-  padding:2px 5px; border-top:1px solid #e8edf2;
-  background:rgba(248,250,252,0.9);
-}
-.sig-clr {
-  font-family:'Cairo',sans-serif; font-size:6pt; font-weight:700;
-  color:#dc2626; background:#fee2e2; border:none; border-radius:3px;
-  padding:1.5px 6px; cursor:pointer;
-}
-
-/* ══ BOTTOM FOOTER ══ */
-.btm-footer {
-  display:flex; justify-content:space-between; align-items:flex-start;
-  margin-top:2px; padding-top:2px;
-  border-top:1.5px solid #c8971a; flex-shrink:0; width: 100%;
-}
-.ftperson { display:flex; flex-direction:column; gap:2px; }
-.ft-inp {
-  font-family:'Cairo',sans-serif;
-  font-size:7.2pt; font-weight:700; color:#0a2440;
-  border:none; background:transparent;
-  padding:1px 3px; min-width:90px; direction:rtl; text-align:center;
-}
-.ft-inp.name { color:#145a32; }
-.ft-inp:focus { outline:none; background:rgba(255,250,220,0.5); border-radius:3px; }
-
-/* ══ BRANDING ══ */
-.brand-banner {
-  display:flex; align-items:center; justify-content:center; gap:12px;
-  margin-top:14px;
-  background:rgba(255,255,255,0.95);
-  border-radius:12px; padding:10px 24px;
-  box-shadow:0 4px 16px rgba(0,0,0,0.15);
-  flex-shrink:0; max-width: 100%; flex-wrap: wrap;
-}
-.brand-logo { height:60px; width:auto; background: transparent; object-fit: contain; }
-.brand-text {
-  font-family:'Cairo',sans-serif;
-  font-size:11px; font-weight:700; color:#333;
-  text-align:center; line-height:1.7;
-}
-.brand-text a { color:#0a7abf; text-decoration:underline; font-weight:800; }
-
-/* ══ BUTTONS ══ */
-.actions {
-  display:flex; justify-content:center; gap:10px; flex-wrap: wrap;
-  margin-top:12px; flex-shrink:0; width: 100%;
-}
-.btn {
-  font-family:'Cairo',sans-serif; font-size:13px; font-weight:700;
-  padding:9px 22px; border-radius:8px; border:none; cursor:pointer;
-  display:flex; align-items:center; justify-content: center; gap:6px; transition:transform .15s;
-}
-.btn:hover { transform:translateY(-1px); }
-.btn-g { background:linear-gradient(135deg,#145a32,#1e8449); color:#fff; box-shadow:0 4px 14px rgba(20,90,50,.3); }
-.btn-d { background:linear-gradient(135deg,#c8971a,#e6a820); color:#fff; box-shadow:0 4px 14px rgba(200,151,26,.3); }
-.btn-r { background:#fee2e2; color:#dc2626; }
+*,*::before,*::after{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;color-adjust:exact;}
+html,body{margin:0;padding:0;font-family:'Cairo',sans-serif;background:#dde3ec;color:var(--text);}
+body{min-height:100vh;}
+.viewer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;}
+.btn{padding:10px 18px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:800;border:none;border-radius:6px;cursor:pointer;color:#fff;}
+.btn-primary{background:#145a32;}
+.btn-secondary{background:#0a2440;}
+.btn-danger{background:#c2410c;}
 .term-switch{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfd8dc;border-radius:8px;padding:4px 6px;font-family:'Cairo',sans-serif;}
 .term-switch .term-lbl{font-size:13px;font-weight:800;color:#0a2440;padding:0 4px;}
 .term-switch label{position:relative;cursor:pointer;}
 .term-switch input{position:absolute;opacity:0;pointer-events:none;}
-.term-switch .opt-t{display:block;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:800;color:#145a32;background:#eef6f0;}
-.term-switch input:checked + .opt-t{background:#145a32;color:#fff;}
-.term-switch input:focus-visible + .opt-t{outline:2px solid #0a2440;outline-offset:1px;}
+.term-switch span.opt{display:block;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:800;color:#145a32;background:#eef6f0;}
+.term-switch input:checked + span.opt{background:#145a32;color:#fff;}
+.term-switch input:focus-visible + span.opt{outline:2px solid #0a2440;outline-offset:1px;}
+.sheet{
+  width:var(--page-w);
+  height:var(--page-h);
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.16);
+  display:grid;
+  grid-template-rows:var(--top-band-h) 1fr var(--bottom-band-h);
+  position:relative;
+}
+.band{width:100%;height:100%;display:block;object-fit:cover;object-position:center;}
+.main{min-height:0;display:flex;flex-direction:column;padding:0 var(--page-pad-x);}
+.logo-wrap{padding:3mm 0 1.2mm;text-align:center;flex-shrink:0;}
+.logo-wrap img{max-width:100%;max-height:15mm;height:auto;display:inline-block;}
+.title-block{text-align:center;flex-shrink:0;}
+.title-main{display:block;font-size:14pt;font-weight:900;line-height:1.15;color:#0a2440;}
+.title-sub{display:block;font-size:8.6pt;font-weight:800;line-height:1.2;color:var(--green);margin-top:0.5em;}
+.divider{height:1.5px;margin:3px 0 4px;background:linear-gradient(to left,transparent,var(--gold),var(--green),var(--gold),transparent);}
+.greeting{font-size:7.2pt;line-height:1.45;color:#334155;background:#fffbe8;padding:3.2px 8px;border-right:2.5px solid var(--gold);margin-bottom:4px;flex-shrink:0;}
+.form-area{display:flex;flex-direction:column;min-height:0;flex:1;justify-content:flex-start;}
+.sec{background:linear-gradient(135deg,#0a2440 0%,#1a4a7a 100%);color:#fff;font-size:8pt;font-weight:900;padding:3px 9px;border-radius:4px;margin:4px 0 3px;display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.sec::before{content:'';width:3px;height:11px;border-radius:2px;background:#f0c84a;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;align-content:start;}
+.full{grid-column:1/-1;}
+.field{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.lbl{font-size:7.3pt;font-weight:800;color:#0f2740;line-height:1.25;}
+.req{color:#dc2626;}
+
+.fi{width:100%;min-height:32px;border:1px solid #ced8e3;border-radius:4px;background:#f8fafc;padding:5px 7px;font-family:'Cairo',sans-serif;font-size:9.5pt;font-weight:800;color:#0f172a;text-align:right;}
+textarea.fi{height:42px;resize:none;line-height:1.4;}
+.fi:focus{outline:none;border-color:var(--green);background:#fff;}
 /* رابط إثبات الإنجاز: يظهر قابلاً للضغط على الشاشة وفي ملف PDF */
-.proof-link{display:block;font-family:'Cairo',sans-serif;font-size:7pt;font-weight:700;color:#0a5fb4;text-decoration:underline;direction:ltr;text-align:left;word-break:break-all;line-height:1.35;margin-top:2px;}
+.proof-field{margin-bottom:3px;}
+#proofUrl{min-height:26px;text-align:left;font-size:8.5pt;}
+.proof-link{display:block;font-family:'Cairo',sans-serif;font-size:8pt;font-weight:800;color:#0a5fb4;text-decoration:underline;direction:ltr;text-align:left;word-break:break-all;line-height:1.35;margin-top:2px;}
+.pdf-capture .proof-field.has-link #proofUrl{display:none!important;}
+.pdf-capture .proof-link{margin-top:0;padding:4px 7px;border:1px solid #ced8e3;border-radius:4px;background:#f8fafc;}
 
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+.opts.four{grid-template-columns:repeat(4,minmax(0,1fr));}
+.opt{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:3px 6px;border:1px solid #d9e2ec;border-radius:4px;background:#fff;font-size:7pt;font-weight:800;line-height:1;white-space:nowrap;}
+.opt input{margin:0;accent-color:var(--green);}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;}
+.decl-sig{display:grid;grid-template-columns:1.18fr .82fr;gap:9px;margin-top:4px;flex-shrink:0;}
 
-/* =========================================
-   📱 RESPONSIVE MEDIA QUERIES (Mobile & Tablet) 
-   ========================================= */
-@media screen and (max-width: 768px) {
-  body { padding: 10px 5px; }
-  .a4-body { padding: 8mm 6mm; }
-  .fgrid { grid-template-columns: 1fr; gap: 4px; }
-  .decl-sig { grid-template-columns: 1fr; gap: 8px; }
-  .title-main { font-size: 14pt; }
-  .title-sub { font-size: 9pt; }
-  .greeting { font-size: 7.5pt; }
-  .sec { font-size: 8.5pt; padding: 4px 9px; }
-  .lbl { font-size: 8pt !important; }
-  .fi { font-size: 8.5pt; min-height: 24px; }
-  .prog-row .ptile { flex: 1 1 45%; }
-  .btm-footer { flex-direction: column; align-items: center; gap: 10px; }
-  .ftperson { align-items: center !important; }
+.decl-box{font-size:8.8pt;line-height:1.6;color:#14532d;background:#f0fdf4;border:1px dashed #86efac;border-radius:5px;padding:6px 9px;display:flex;flex-direction:column;justify-content:space-between;min-height:58px;}
+
+.date-line{font-weight:800;margin-top:4px;padding-top:3px;border-top:1px dashed #86efac;}
+.sig-box{border:1px solid #ced8e3;border-radius:5px;display:flex;flex-direction:column;min-height:58px;overflow:hidden;}
+.sig-lbl{font-size:6.9pt;font-weight:900;text-align:center;background:#f1f5f9;padding:2px 4px;}
+.sig-space{position:relative;flex:1;background:#fff;}
+#sigCanvas,#sigImgPrint{width:100%;height:100%;display:block;}
+#sigCanvas{touch-action:none;cursor:crosshair;}
+#sigImgPrint{display:none;object-fit:contain;}
+.meta-footer{margin-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 0 2px;border-top:1px solid var(--line);align-items:end;}
+.person{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0.5em;text-align:center;min-height:27px;}
+.person-title{font-size:8.4pt;font-weight:900;color:#0a2440;line-height:1.1;}
+.person-name{font-size:7.8pt;font-weight:700;color:#374151;line-height:1.15;}
+.print-note{display:none;}
+
+@media screen and (max-width:900px){
+  .viewer{padding:0 0 12px;gap:0;background:#f5f7fb;}
+  .actions{position:sticky;top:0;z-index:20;background:#fff;padding:10px;border-bottom:1px solid #e2e8f0;}
+  .sheet-wrap{width:100%;overflow:auto;padding:10px 0 0;}
+  .sheet{box-shadow:none;margin-inline:auto;}
 }
 
-/* =========================================
-   🖨️ STRICT PRINT SETTINGS (A4 ONLY - BALANCED)
-   ========================================= */
-@media print {
-  @page { size: A4 portrait; margin: 0; }
-  html, body { 
-    width: 210mm; height: 297mm; 
-    background: white !important; 
-    padding: 0 !important; margin: 0 !important; 
+@media print{
+  @page{size:A4 portrait;margin:0;}
+  html,body{
+    width:210mm!important;
+    height:297mm!important;
+    margin:0!important;
+    padding:0!important;
+    background:#fff!important;
+    overflow:hidden!important;
   }
-  
-  .a4 { 
-    width: 210mm !important; 
-    height: 297mm !important; 
-    max-width: none !important; 
-    box-shadow: none !important; 
-    margin: 0 !important;
+  body{display:block!important;}
+  .viewer,.sheet-wrap{display:block!important;padding:0!important;margin:0!important;}
+  .actions{display:none!important;}
+  .proof-field.has-link #proofUrl{display:none!important;}
+  .proof-link{margin-top:0!important;padding:4px 7px!important;border:1px solid #ced8e3!important;border-radius:4px!important;background:#f8fafc!important;}
+  .sheet{
+    width:210mm!important;
+    height:297mm!important;
+    margin:0!important;
+    box-shadow:none!important;
+    overflow:hidden!important;
+    position:fixed!important;
+    inset:0!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
   }
-  
-  .a4-body { 
-    padding: 18mm 12mm 15mm 12mm !important; 
-    height: 100% !important;
-  }
-  
-  .fgrid { 
-    grid-template-columns: 1fr 1fr !important; 
-    gap: 6px 12px !important; 
-    flex: 1 !important; 
-    align-content: start !important;
-  }
-  
-  .field { gap: 2px !important; margin: 0 !important; }
-  
-  .sec { 
-    font-size: 8.5pt !important; 
-    padding: 2px 8px !important; 
-    margin-top: 8px !important; 
-    margin-bottom: 2px !important;
-    height: 24px !important; 
-    line-height: 20px !important;
-    align-self: center !important;
-  }
-  
-  .lbl { font-size: 7.5pt !important; margin: 0 !important; }
-  .fi { 
-    font-size: 8pt !important; 
-    min-height: 24px !important; 
-    height: 24px !important; 
-    padding: 0 6px !important; 
-    line-height: 22px !important;
-  }
-  textarea.fi { min-height: 30px !important; height: 30px !important; padding: 4px 6px !important;}
-  
-  .opts, .yn { gap: 4px !important; margin: 0 !important;}
-  .opt { 
-    padding: 0 4px !important; 
-    min-height: 24px !important; 
-    height: 24px !important; 
-    font-size: 7.5pt !important; 
-  }
-  
-  .prog-row { gap: 4px !important; margin: 0 !important; }
-  .ptile { 
-    padding: 0 4px !important; 
-    min-height: 24px !important; 
-    height: 24px !important; 
-    display: flex !important; 
-    flex-direction: row !important; 
-    align-items: center !important; 
-    justify-content: center !important; 
-    gap: 4px !important; 
-  }
-  .pnum, .plbl { font-size: 8pt !important; display: inline !important; }
-
-  .top-meta { margin-bottom: 0 !important; }
-  .title-block { margin: 0 !important; }
-  .title-main { font-size: 16pt !important; line-height: 1.2 !important;}
-  .title-sub { font-size: 10pt !important; margin-top: 2px !important;}
-  .greeting { 
-    font-size: 7.5pt !important; 
-    margin-top: 4px !important;
-    margin-bottom: 4px !important; 
-    padding: 4px 6px !important; 
-    line-height: 1.4 !important;
-  }
-  .divider { margin: 4px 0 !important; }
-  
-  /* ── قسم التوقيع في الطباعة ── */
-  .decl-sig { grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-top: 6px !important; }
-  .decl-col { padding: 6px 8px !important; font-size: 7.5pt !important; line-height: 1.5 !important;}
-  .decl-date { margin-top: 4px !important; padding-top: 4px !important; }
-  .sig-col-lbl { font-size: 8pt !important; margin-bottom: 2px !important;}
-  
-  /* إزالة مربع التوقيع تماماً في الطباعة */
-  .sig-box { 
-    min-height: 60px !important; 
-    height: 60px !important; 
-    border: none !important;            /* إخفاء الإطار */
-    background: transparent !important; /* جعل الخلفية شفافة */
-    box-shadow: none !important;
-  }
-  .sig-tabs-row, .sig-clr-row, .sig-clr { display: none !important; }
-  #sigCanvas { display: block !important; height: 60px !important; background: transparent !important; }
-  #sigText { display: none !important; }
-
-  .btm-footer { 
-    flex-direction: row !important; 
-    align-items: flex-start !important; 
-    margin-top: auto !important; 
-    padding-top: 6px !important;
-  }
-  
-  .actions, .brand-banner { display: none !important; }
-  /* عند وجود رابط: يُطبع الرابط نفسه (قابلاً للضغط في PDF) بدل خانة الإدخال */
-  .has-link #proofUrl { display: none !important; }
-  .proof-link { margin-top: 0 !important; padding: 2px 6px !important; border: 1px solid #b8c4ce !important; border-radius: 4px !important; background: rgba(255,255,255,0.82) !important; color: #0a5fb4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  
-  .a4-bg, .greeting, .sec, .opt:has(input:checked),
-  .ptile:has(input:checked), .decl-col, .divider {
-    -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
-  }
+  #sigCanvas{display:none!important;}
+  #sigImgPrint{display:block!important;}
+  .print-note{display:block;}
 }
 </style>
 </head>
 <body>
-
-<div class="a4">
-  <img class="a4-bg" id="bgImg" src="background.jpg" alt="الخلفية">
-  
-  <div class="a4-body">
-
-    <!-- TOP META -->
-    <div class="top-meta">
-      <input class="meta-inp lg" type="text"
-        value="الإدارة العامة للتعليم بمنطقة جازان"
-        placeholder="الإدارة العامة للتعليم بمنطقة ..........">
-      <input class="meta-inp" type="text"
-        value="ابتدائية المقالي"
-        placeholder="مدرسة ..........">
+<div class="viewer">
+  <div class="actions">
+    <button class="btn btn-primary" onclick="doPrint()">تنزيل PDF A4</button>
+    <button class="btn btn-danger" onclick="clearSig()">مسح التوقيع</button>
+    <div class="term-switch" role="radiogroup" aria-label="الفصل الدراسي">
+      <span class="term-lbl">الفصل الدراسي:</span>
+      <label><input type="radio" name="termPick" value="الأول" onchange="setTerm(this.value)"><span class="opt">الأول</span></label>
+      <label><input type="radio" name="termPick" value="الثاني" onchange="setTerm(this.value)"><span class="opt">الثاني</span></label>
     </div>
+  </div>
 
-    <!-- TITLE -->
-    <div class="title-block">
-      <span class="title-main">استمارة متابعة إنهاء المناهج الدراسية</span>
-      <span class="title-sub" id="termLine">الفصل الدراسي الأول لعام ١٤٤٨هـ</span>
-    </div>
+  <div class="sheet-wrap">
+    <div class="sheet" id="sheet">
+      <img src="background4.jpg" class="band" alt="">
 
-    <div class="divider"></div>
-
-    <!-- GREETING -->
-    <div class="greeting">
-      <strong>عزيزتي المعلمة.. السلام عليكم ورحمة الله وبركاته،،</strong>&nbsp;
-      انطلاقًا من الحرص على متابعة سير العملية التعليمية وضمان إنهاء المقررات الدراسية وفق الخطة الزمنية المعتمدة، يرجى التكرم بتعبئة هذه الاستمارة بدقة لتوثيق إنجازاتِك والاستعداد لفترة الاختبارات النهائية. <strong>شاكرين لِك جهودِك العظيمة في بناء جيل المستقبل.</strong>
-    </div>
-
-    <!-- FORM GRID -->
-    <div class="fgrid">
-
-      <div class="sec full">أولاً: البيانات الشخصية</div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>اسم المعلمة الثلاثي</span>
-        <input type="text" class="fi" placeholder="الاسم الثلاثي كاملاً">
-      </div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>التخصص</span>
-        <input type="text" class="fi" placeholder="مثال: رياضيات، علوم، لغة عربية">
-      </div>
-
-      <div class="sec full">ثانياً: بيانات الصفوف والمادة</div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>المرحلة الدراسية</span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="stage" value="ابتدائية" onchange="updateGrades()" checked><span class="dot"></span>الابتدائية</label>
+      <div class="main">
+        <div class="logo-wrap">
+          <img src="logoMQ.png" alt="شعار وزارة التعليم">
         </div>
-      </div>
-      
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>الصفوف التي تدرسها</span>
-        <div class="opts" id="gradeBoxes">
-          <span style="font-size:7.5pt; color:#666; padding-top: 3px;">-- اختر المرحلة لتظهر الصفوف --</span>
-        </div>
-        <div id="printGrades" class="fi" style="display:none; text-align:center;"></div>
-      </div>
-      
-      <div class="field full">
-        <span class="lbl"><span class="req">* </span>المادة التي تدرسها</span>
-        <input type="text" class="fi" placeholder="اسم المادة الدراسية">
-      </div>
 
-      <div class="sec full">ثالثاً: حالة إنهاء المنهج والإنجاز</div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>حالة الإنتهاء من المنهج</span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="st"><span class="dot"></span>تم الانتهاء كاملاً</label>
-          <label class="opt"><input type="radio" name="st"><span class="dot"></span>جاري إنهاء المتبقي</label>
-          <label class="opt"><input type="radio" name="st" id="lateR"><span class="dot"></span>متأخر عن الخطة</label>
+        <div class="title-block">
+          <span class="title-main">استمارة متابعة إنهاء المناهج الدراسية  </span>
+<span class="title-sub" id="termLine">الفصل الدراسي الأول - العام الدراسي ١٤٤٨هـ</span>          <div class="divider"></div>
         </div>
-      </div>
-      <div class="field">
-        <span class="lbl">تاريخ الإنتهاء من المنهج</span>
-        <input type="date" class="fi">
-      </div>
-      <div class="field full" id="lateF" style="display:none">
-        <span class="lbl">أسباب التأخر عن الخطة الزمنية</span>
-        <textarea class="fi" placeholder="اكتب أسباب التأخر هنا..."></textarea>
-      </div>
-      <div class="field full">
-        <span class="lbl"><span class="req">* </span>نسبة الإنجاز الفعلية للمنهج</span>
-        <div class="prog-row">
-          <label class="ptile"><input type="radio" name="pg"><span class="pnum">١٠٠٪</span> <span class="plbl">- مكتمل</span></label>
-          <label class="ptile"><input type="radio" name="pg"><span class="pnum">٩٠٪</span> <span class="plbl">- متقدم جداً</span></label>
-          <label class="ptile"><input type="radio" name="pg"><span class="pnum">٨٠٪</span> <span class="plbl">- متقدم</span></label>
-          <label class="ptile"><input type="radio" name="pg"><span class="pnum">أقل ٨٠٪</span> <span class="plbl">- يحتاج متابعة</span></label>
-        </div>
-      </div>
 
-      <div class="sec full">رابعاً: المتابعة والتقييم</div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>رصد درجات الاختبارات الفترية؟</span>
-        <div class="yn">
-          <label class="opt"><input type="radio" name="q1"><span class="dot"></span>نعم</label>
-          <label class="opt"><input type="radio" name="q1"><span class="dot"></span>لا</label>
+        <div class="greeting">
+          <strong>عزيزتي المعلمة:</strong>
+          نأمل التكرم بتعبئة البيانات التالية بدقة لتوثيق إنجازاتك في إنهاء المقررات الدراسية وفق الخطة الزمنية المعتمدة.
         </div>
-      </div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>تقييم المهام الأدائية والمشاريع؟</span>
-        <div class="yn">
-          <label class="opt"><input type="radio" name="q2"><span class="dot"></span>نعم</label>
-          <label class="opt"><input type="radio" name="q2"><span class="dot"></span>لا</label>
-        </div>
-      </div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>تسليم سجلات المتابعة للإدارة؟</span>
-        <div class="yn">
-          <label class="opt"><input type="radio" name="q3"><span class="dot"></span>نعم</label>
-          <label class="opt"><input type="radio" name="q3"><span class="dot"></span>لا</label>
-        </div>
-      </div>
-      <div class="field">
-        <span class="lbl"><span class="req">* </span>تنفيذ خطة المراجعة النهائية؟</span>
-        <div class="yn">
-          <label class="opt"><input type="radio" name="q4"><span class="dot"></span>نعم</label>
-          <label class="opt"><input type="radio" name="q4"><span class="dot"></span>لا</label>
-        </div>
-      </div>
 
-      <div class="sec full">خامساً: ملاحظات</div>
-      <div class="field">
-        <span class="lbl">رابط إثبات الإنجاز (اختياري)</span>
-        <input type="url" class="fi" id="proofUrl" placeholder="https://..." dir="ltr" oninput="updateProofLink()">
-        <a id="proofLink" class="proof-link" href="#" target="_blank" rel="noopener" dir="ltr" style="display:none"></a>
-      </div>
-      <div class="field">
-        <span class="lbl">ملاحظات إضافية / صعوبات:</span>
-        <textarea class="fi" placeholder="اكتب هنا..."></textarea>
-      </div>
+        <div class="form-area">
+          <div class="fgrid">
+            <div class="sec full">أولاً: البيانات الأساسية</div>
 
-      <div class="sec full">سادساً: الإقرار والتوقيع الإلكتروني</div>
-      <div class="decl-sig full">
-        <div class="decl-col">
-          أقر أنا المعلمة المذكورة أعلاه بصحة كافة البيانات المسجلة بخصوص إنهاء المناهج الدراسية المسندة إليّ، مع مراجعة المهارات الأساسية للطالبات ورصد الدرجات، وهذا إقرار مني بذلك.
-          <div class="decl-date" id="declDate">التاريخ: ...</div>
-        </div>
-        <div class="sig-col">
-          <span class="sig-col-lbl">توقيع المعلمة</span>
-          <div class="sig-box">
-            <div class="sig-tabs-row">
-              <button class="stab on" onclick="swSig('draw')">✍️ رسم التوقيع</button>
-              <button class="stab" onclick="swSig('type')">⌨️ كتابة الاسم</button>
+            <div class="field">
+              <label class="lbl"><span class="req">*</span> اسم المعلمة الثلاثي</label>
+              <input type="text" class="fi" placeholder="الاسم كاملاً">
             </div>
-            <!-- قماش التوقيع أعطيناه دقة أعلى ليتناسب مع المربع الكبير -->
-            <canvas id="sigCanvas" width="400" height="100"></canvas>
-            <input type="text" id="sigText" class="fi" placeholder="اكتبي اسمك الرباعي كاملاً">
-            <div class="sig-clr-row">
-              <button class="sig-clr" onclick="clrSig()">🗑️ مسح</button>
+
+            <div class="field">
+              <label class="lbl"><span class="req">*</span> المادة الدراسية</label>
+              <input type="text" class="fi" placeholder="اسم المادة">
+            </div>
+
+            <!-- تم التعديل هنا: تحويل نوع الحقل من radio إلى checkbox لتعدد الاختيار -->
+            <div class="field">
+              <label class="lbl"><span class="req">* </span>المرحلة الدراسية</label>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="stage" value="ابتدائية" onchange="updateGrades()"> الابتدائية</label>
+              </div>
+            </div>
+            
+            <div class="field">
+              <label class="lbl"><span class="req">* </span>الصفوف التي تدرسها</label>
+              <div class="opts" id="gradeBoxes">
+                <span style="font-size:7.5pt; color:#666; padding-top: 3px; grid-column: 1/-1; text-align: center;">-- اختر المرحلة لتظهر الصفوف --</span>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label class="lbl"><span class="req">*</span> الفصول (الشعب)</label>
+              <input type="text" class="fi" placeholder="مثال: أ، ب، ج">
+            </div>
+
+            <div class="sec full">ثانياً: حالة التنفيذ والإنجاز</div>
+
+            <div class="field full">
+              <label class="lbl"><span class="req">*</span> حالة الانتهاء من المنهج</label>
+              <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                <label class="opt" style="flex: 1 1 auto;"><input type="radio" name="st"> تم الانتهاء من المنهج كاملاً</label>
+                <label class="opt" style="flex: 1 1 auto;"><input type="radio" name="st"> جاري العمل على إنهاء المتبقي من المنهج</label>
+                <label class="opt" style="flex: 1 1 auto;"><input type="radio" name="st"> متأخرة عن الخطة الزمنية</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="lbl">تاريخ الانتهاء المتوقع</label>
+              <input type="date" class="fi">
+            </div>
+
+            <div class="field full">
+              <label class="lbl"><span class="req">*</span> نسبة الإنجاز الفعلية</label>
+              <div class="opts four">
+                <label class="opt"><input type="radio" name="p"> 100%</label>
+                <label class="opt"><input type="radio" name="p"> 90% فأكثر</label>
+                <label class="opt"><input type="radio" name="p"> 80% فأكثر</label>
+                <label class="opt"><input type="radio" name="p"> أقل من 80%</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">ثالثاً: المتابعة والتقييم النهائي</div>
+          <div class="qa-grid">
+            <div class="field">
+              <label class="lbl">رصد درجات الاختبارات الفترية؟</label>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q1"> نعم</label>
+                <label class="opt"><input type="radio" name="q1"> لا</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="lbl">تقييم المهام الأدائية والمشاريع؟</label>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q2"> نعم</label>
+                <label class="opt"><input type="radio" name="q2"> لا</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="lbl">تسليم سجلات المتابعة للإدارة؟</label>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q3"> نعم</label>
+                <label class="opt"><input type="radio" name="q3"> لا</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="lbl">تنفيذ خطة المراجعة النهائية؟</label>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q4"> نعم</label>
+                <label class="opt"><input type="radio" name="q4"> لا</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">رابعاً: ملاحظات إضافية</div>
+          <div class="field proof-field">
+            <label class="lbl">رابط إثبات الإنجاز (اختياري)</label>
+            <input type="url" class="fi" id="proofUrl" dir="ltr" placeholder="https://..." oninput="updateProofLink()">
+            <a id="proofLink" class="proof-link" href="#" target="_blank" rel="noopener" dir="ltr" style="display:none"></a>
+          </div>
+          <div class="field">
+            <textarea class="fi" placeholder="أي ملاحظات أو معوقات واجهتكم..."></textarea>
+          </div>
+
+          <div class="decl-sig">
+            <div class="decl-box">
+              <div>
+                أقر أنا المعلمة المذكورة بياناتها أعلاه بصحة كافة البيانات المسجلة بخصوص إنهاء المناهج الدراسية المسندة إليّ، مع مراجعة المهارات الأساسية للطالبات ورصد الدرجات.
+              </div>
+              <div class="date-line" id="hDate">التاريخ:</div>
+            </div>
+
+            <div class="sig-box">
+              <div class="sig-lbl">توقيع المعلمة</div>
+              <div class="sig-space">
+                <canvas id="sigCanvas"></canvas>
+                <img id="sigImgPrint" alt="">
+              </div>
+            </div>
+          </div>
+
+          <div class="meta-footer">
+            <div class="person">
+              <span class="person-title">وكيلة المدرسة</span>
+              <span class="person-name">عائشة مدخلي</span>
+            </div>
+            <div class="person">
+              <span class="person-title">مديرة المدرسة</span>
+              <span class="person-name">عائشة شوك</span>
             </div>
           </div>
         </div>
       </div>
-
-    </div><!-- /fgrid -->
-
-    <!-- BOTTOM FOOTER -->
-    <div class="btm-footer">
-      <div class="ftperson">
-        <input class="ft-inp" type="text" value="وكيلة المدرسة" placeholder="وكيلة المدرسة">
-        <input class="ft-inp name" type="text" value="عائشة مدخلي" placeholder="الاسم">
-      </div>
-      <div class="ftperson" style="align-items:flex-end">
-        <input class="ft-inp" type="text" value="مديرة المدرسة" placeholder="مديرة المدرسة">
-        <input class="ft-inp name" type="text" value="عائشة شوك" placeholder="الاسم">
-      </div>
+      <img src="background5.jpg" class="band" alt="">
     </div>
-
-  </div><!-- /a4-body -->
-</div><!-- /a4 -->
-
-<!-- BRANDING -->
-<div class="brand-banner">
-  <img class="brand-logo" id="logoImg" src="logo.png" alt="رسم للتصميم">
-  <div class="brand-text">
-    هذا النموذج إهداء من<br>
-    <a href="https://rasmcom.com/" target="_blank">رسم للتصميم والخدمات التعليمية</a>
   </div>
 </div>
 
-<div class="actions">
-  <button class="btn btn-g" onclick="doPrint()">🖨️ طباعة A4</button>
-  <button class="btn btn-d" onclick="doPrint()">📄 تصدير PDF</button>
-  <button class="btn btn-r" onclick="resetAll()">🔄 مسح البيانات</button>
-  <div class="term-switch" role="radiogroup" aria-label="الفصل الدراسي">
-    <span class="term-lbl">الفصل الدراسي:</span>
-    <label><input type="radio" name="termPick" value="الأول" onchange="setTerm(this.value)"><span class="opt-t">الأول</span></label>
-    <label><input type="radio" name="termPick" value="الثاني" onchange="setTerm(this.value)"><span class="opt-t">الثاني</span></label>
-  </div>
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>
-// ── Grades Logic (Multi-select Checkboxes) ──
-const gradesData = {
-  'ابتدائية':['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'],
-  'متوسطة':['الأول', 'الثاني', 'الثالث'],
-  'ثانوية':['الأول', 'الثاني', 'الثالث']
-};
+const canvas=document.getElementById('sigCanvas');
+const ctx=canvas.getContext('2d');
+let drawing=false,lastX=0,lastY=0;
 
-function updateGrades(){
-  const stage = document.querySelector('input[name="stage"]:checked').value;
-  const container = document.getElementById('gradeBoxes');
-  container.innerHTML = ''; 
-  
-  gradesData[stage].forEach(g => { 
-    const label = document.createElement('label');
-    label.className = 'opt cb';
-    label.innerHTML = `<input type="checkbox" name="grade" value="الصف ${g}"><span class="dot"></span>الصف ${g}`;
-    container.appendChild(label);
-  });
-}
-
-// ── Auto Hijri date ──
-function getHijri(){
-  try {
-    const d = new Date();
-    const p = new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
-    const m = {}; p.forEach(x => m[x.type] = x.value);
-    return `${m.day} / ${m.month} / ${m.year} هـ`;
-  } catch(e) { 
-    return new Date().toLocaleDateString('ar-SA'); 
-  }
-}
-window.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('declDate').textContent = 'التاريخ: ' + getHijri();
-});
-
-// ── Signature ──
-const cv = document.getElementById('sigCanvas');
-const cx = cv.getContext('2d');
-let drw = false, lx = 0, ly = 0;
-
-function gp(e){
-  const r = cv.getBoundingClientRect();
-  const sx = cv.width / r.width;
-  const sy = cv.height / r.height;
-  if(e.touches) return { x: (e.touches[0].clientX - r.left) * sx, y: (e.touches[0].clientY - r.top) * sy };
-  return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
-}
-
-cv.addEventListener('mousedown', e => { drw = true; const p = gp(e); lx = p.x; ly = p.y; });
-cv.addEventListener('mousemove', e => {
-  if(!drw) return; 
-  const p = gp(e);
-  cx.beginPath(); cx.moveTo(lx, ly); cx.lineTo(p.x, p.y);
-  cx.strokeStyle = '#0a2440'; cx.lineWidth = 2.5; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.stroke();
-  lx = p.x; ly = p.y;
-});
-cv.addEventListener('mouseup', () => drw = false);
-cv.addEventListener('mouseleave', () => drw = false);
-cv.addEventListener('touchstart', e => { e.preventDefault(); drw = true; const p = gp(e); lx = p.x; ly = p.y; }, {passive: false});
-cv.addEventListener('touchmove', e => {
-  e.preventDefault(); 
-  if(!drw) return; 
-  const p = gp(e);
-  cx.beginPath(); cx.moveTo(lx, ly); cx.lineTo(p.x, p.y);
-  cx.strokeStyle = '#0a2440'; cx.lineWidth = 2.5; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.stroke();
-  lx = p.x; ly = p.y;
-}, {passive: false});
-cv.addEventListener('touchend', () => drw = false);
-
-function clrSig(){ cx.clearRect(0, 0, cv.width, cv.height); document.getElementById('sigText').value = ''; }
-function swSig(t){
-  document.querySelectorAll('.stab').forEach(b => b.classList.remove('on'));
-  if(t === 'draw'){
-    cv.style.display = 'block'; 
-    document.getElementById('sigText').style.display = 'none';
-    document.querySelectorAll('.stab')[0].classList.add('on');
-  } else {
-    cv.style.display = 'none'; 
-    document.getElementById('sigText').style.display = 'block';
-    document.querySelectorAll('.stab')[1].classList.add('on');
-  }
-}
-
-// ── Late reason toggle ──
-document.querySelectorAll('input[name="st"]').forEach((r, i) => {
-  r.addEventListener('change', () => {
-    document.getElementById('lateF').style.display = (i === 2 && r.checked) ? 'flex' : 'none';
-  });
-});
-
-// ── Print Preparation & Restore ──
-window.addEventListener('beforeprint', () => {
-  const checkedGrades = Array.from(document.querySelectorAll('input[name="grade"]:checked')).map(cb => cb.value);
-  const printGrades = document.getElementById('printGrades');
-  const gradeBoxes = document.getElementById('gradeBoxes');
-
-  if(checkedGrades.length > 0) {
-    printGrades.textContent = checkedGrades.join(' - ');
-  } else {
-    printGrades.textContent = 'لم يتم تحديد صفوف';
-  }
-  
-  gradeBoxes.style.display = 'none';
-  printGrades.style.display = 'block';
-
-  const txt = document.getElementById('sigText');
-  if(txt.style.display !== 'none' && txt.value.trim()){
-    cv.style.display = 'block';
-    cx.clearRect(0, 0, cv.width, cv.height);
-    cx.font = 'bold 22px Cairo, sans-serif';
-    cx.fillStyle = '#0a2440';
-    cx.textAlign = 'center';
-    cx.textBaseline = 'middle';
-    cx.fillText(txt.value, cv.width / 2, cv.height / 2);
-  }
-});
-
-window.addEventListener('afterprint', () => {
-  document.getElementById('gradeBoxes').style.display = 'flex';
-  document.getElementById('printGrades').style.display = 'none';
-
-  const txt = document.getElementById('sigText');
-  if(txt.style.display !== 'none'){
-    cv.style.display = 'none';
-    cx.clearRect(0, 0, cv.width, cv.height);
-  }
-});
-
-function doPrint(){ updateProofLink(); window.print(); }
-
-// ── رابط إثبات الإنجاز قابل للضغط ──
-function normalizeUrl(v){
-  v=(v||'').trim();
-  if(!v) return '';
-  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v='https://'+v.replace(/^\/+/,'');
-  return v;
-}
-function updateProofLink(){
-  const inp=document.getElementById('proofUrl'), a=document.getElementById('proofLink');
-  if(!inp||!a) return;
-  const url=normalizeUrl(inp.value);
-  const field=inp.closest('.field');
-  if(url){
-    a.href=url; a.textContent=url; a.style.display='block';
-    if(field) field.classList.add('has-link');
-  }else{
-    a.removeAttribute('href'); a.textContent=''; a.style.display='none';
-    if(field) field.classList.remove('has-link');
-  }
-}
-window.addEventListener('beforeprint', updateProofLink);
-
-// ── الفصل الدراسي والعام الدراسي ──
+// الفصل الدراسي والعام الدراسي
 function toArDigits(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
 // العام الدراسي يبدأ في أغسطس، ويُسمّى بالسنة الهجرية (أم القرى) عند بدايته؛
 // فيبقى ١٤٤٨ حتى نهاية العام في يونيو ٢٠٢٧ ولو دخلت سنة ١٤٤٩ الهجرية قبل ذلك.
@@ -804,24 +331,253 @@ function defaultTerm(now){
 let currentTerm='الأول';
 function setTerm(term){
   currentTerm=term;
-  document.getElementById('termLine').textContent='الفصل الدراسي '+term+' لعام '+toArDigits(academicYear(new Date()))+'هـ';
+  document.getElementById('termLine').textContent='الفصل الدراسي '+term+' - العام الدراسي '+toArDigits(academicYear(new Date()))+'هـ';
   document.querySelectorAll('input[name="termPick"]').forEach(r=>{r.checked=(r.value===term);});
 }
 setTerm(defaultTerm(new Date()));
-updateGrades();
 
-// ── Reset ──
-function resetAll(){
-  if(!confirm('هل أنتِ متأكدة من مسح بيانات الاستمارة؟')) return;
-  document.querySelectorAll('.fi').forEach(e => { if(e.tagName === 'SELECT') e.selectedIndex = 0; else e.value = ''; });
-  document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(e => e.checked = false);
-  document.getElementById('lateF').style.display = 'none';
-  document.querySelector('input[name="stage"][value="ابتدائية"]').checked = true;
-  updateGrades();
-  setTerm(currentTerm);
+function setHijriDate(){
+  try{
+    const hDate=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+    document.getElementById('hDate').innerText='التاريخ: '+hDate+' ';
+  }catch(e){
+    document.getElementById('hDate').innerText='التاريخ: .................';
+  }
+}
+
+function resizeCanvas(){
+  const ratio=window.devicePixelRatio||1;
+  const rect=canvas.getBoundingClientRect();
+  const temp=document.createElement('canvas');
+  temp.width=canvas.width;
+  temp.height=canvas.height;
+  temp.getContext('2d').drawImage(canvas,0,0);
+  canvas.width=Math.max(1,Math.floor(rect.width*ratio));
+  canvas.height=Math.max(1,Math.floor(rect.height*ratio));
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(ratio,ratio);
+  ctx.lineWidth=2;
+  ctx.lineCap='round';
+  ctx.strokeStyle='#0a2440';
+  if(temp.width&&temp.height){
+    ctx.drawImage(temp,0,0,rect.width,rect.height);
+  }
+}
+
+function pointFromEvent(e){
+  const rect=canvas.getBoundingClientRect();
+  const touch=e.touches?e.touches[0]:e;
+  return {x:touch.clientX-rect.left,y:touch.clientY-rect.top};
+}
+
+function startDraw(e){
+  e.preventDefault();
+  drawing=true;
+  const p=pointFromEvent(e);
+  lastX=p.x; lastY=p.y;
+}
+
+function moveDraw(e){
+  if(!drawing) return;
+  e.preventDefault();
+  const p=pointFromEvent(e);
+  ctx.beginPath();
+  ctx.moveTo(lastX,lastY);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+  lastX=p.x; lastY=p.y;
+}
+
+function endDraw(){ drawing=false; }
+
+function syncInputValuesForPdf() {
+  document.querySelectorAll('.fi').forEach(el => {
+    const clone = el.cloneNode(true);
+    if(el.parentNode) el.parentNode.replaceChild(clone, el);
+    
+    clone.addEventListener('input', function() {
+      if (this.tagName === 'TEXTAREA') {
+        this.textContent = this.value;
+      } else {
+        this.setAttribute('value', this.value);
+      }
+    });
+  });
+  
+  document.querySelectorAll('.opt input').forEach(el => {
+    const clone = el.cloneNode(true);
+    if(el.parentNode) el.parentNode.replaceChild(clone, el);
+    
+    clone.addEventListener('change', function() {
+      if (this.type === 'radio') {
+        document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => r.removeAttribute('checked'));
+      }
+      if (this.checked) {
+        this.setAttribute('checked', 'checked');
+      } else {
+        this.removeAttribute('checked');
+      }
+    });
+  });
+}
+
+canvas.addEventListener('mousedown',startDraw);
+canvas.addEventListener('mousemove',moveDraw);
+canvas.addEventListener('mouseup',endDraw);
+canvas.addEventListener('mouseleave',endDraw);
+canvas.addEventListener('touchstart',startDraw,{passive:false});
+canvas.addEventListener('touchmove',moveDraw,{passive:false});
+canvas.addEventListener('touchend',endDraw);
+window.addEventListener('resize',resizeCanvas);
+window.addEventListener('load',()=>{ 
+  setHijriDate(); 
+  resizeCanvas(); 
+  syncInputValuesForPdf(); 
+});
+
+function clearSig(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  document.getElementById('sigImgPrint').removeAttribute('src');
+}
+
+function syncSignatureImage(){
+  try{
+    const data=canvas.toDataURL('image/png');
+    document.getElementById('sigImgPrint').src=data;
+  }catch(e){}
+}
+
+// ── رابط إثبات الإنجاز قابل للضغط ──
+function normalizeUrl(v){
+  v=(v||'').trim();
+  if(!v) return '';
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v='https://'+v.replace(/^\/+/,'');
+  return v;
+}
+function updateProofLink(){
+  const inp=document.getElementById('proofUrl'), a=document.getElementById('proofLink');
+  if(!inp||!a) return;
+  const url=normalizeUrl(inp.value);
+  const field=inp.closest('.proof-field');
+  if(url){
+    a.href=url; a.textContent=url; a.style.display='block';
+    if(field) field.classList.add('has-link');
+  }else{
+    a.removeAttribute('href'); a.textContent=''; a.style.display='none';
+    if(field) field.classList.remove('has-link');
+  }
+}
+window.addEventListener('beforeprint', updateProofLink);
+
+async function generateA4Pdf(download=true){
+  syncSignatureImage();
   updateProofLink();
-  clrSig();
+  document.body.classList.add('pdf-capture');
+  try{ return await buildA4Pdf(download); }
+  finally{ document.body.classList.remove('pdf-capture'); }
+}
+
+async function buildA4Pdf(download){
+  const target=document.getElementById('sheet');
+  const scale=Math.max(2,window.devicePixelRatio||1);
+  const rendered=await html2canvas(target,{
+    scale,
+    useCORS:true,
+    backgroundColor:'#ffffff',
+    logging:false,
+    windowWidth:target.scrollWidth,
+    windowHeight:target.scrollHeight,
+    scrollX:0,
+    scrollY:0
+  });
+
+  const { jsPDF } = window.jspdf;
+  const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  const width=210;
+  const height=297;
+  const imgData=rendered.toDataURL('image/jpeg',0.96);
+  pdf.addImage(imgData,'JPEG',0,0,width,height,undefined,'FAST');
+
+  // جعل رابط إثبات الإنجاز قابلاً للضغط داخل ملف PDF
+  const link=document.getElementById('proofLink');
+  if(link && link.getAttribute('href') && link.offsetParent!==null){
+    const tr=target.getBoundingClientRect(), lr=link.getBoundingClientRect();
+    const sx=width/tr.width, sy=height/tr.height;
+    pdf.link((lr.left-tr.left)*sx,(lr.top-tr.top)*sy,lr.width*sx,lr.height*sy,{url:link.href});
+  }
+
+  if(download){
+    pdf.save('استمارة-متابعة-المناهج-A4.pdf');
+    return null;
+  }
+  return pdf.output('datauristring');
+}
+
+async function doPrint(){
+  try{
+    await generateA4Pdf(true);
+  }catch(error){
+    alert('تعذر توليد PDF، سيتم فتح طباعة المتصفح كبديل.');
+    browserPrint();
+  }
+}
+
+function browserPrint(){
+  syncSignatureImage();
+  setTimeout(()=>window.print(),120);
+}
+
+window.generateA4Pdf=generateA4Pdf;
+window.browserPrint=browserPrint;
+window.clearSig=clearSig;
+window.doPrint=doPrint;
+
+// ── نظام إظهار الصفوف (المتوسطة والثانوية) مع إمكانية التحديد المتعدد ──
+// ── نظام إظهار الصفوف للابتدائية (3 فصول في كل صف) ──
+const gradesData = {
+  'ابتدائية':['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس']
+};
+
+function updateGrades() {
+  const checkedStages = document.querySelectorAll('input[name="stage"]:checked');
+  const container = document.getElementById('gradeBoxes');
+  
+  if (checkedStages.length === 0) {
+    container.style.gridTemplateColumns = ''; // العودة للوضع الطبيعي
+    container.innerHTML = '<span style="font-size:7.5pt; color:#666; padding-top: 3px; grid-column: 1/-1; text-align: center;">-- اختر المرحلة لتظهر الصفوف --</span>';
+    return;
+  }
+  
+  container.innerHTML = ''; 
+  
+  // هذا السطر يجبر الفصول على الظهور 3 في كل صف
+  container.style.gridTemplateColumns = 'repeat(3, 1fr)';
+  
+  checkedStages.forEach(stageInput => {
+    const stage = stageInput.value;
+    gradesData[stage].forEach(g => { 
+      const label = document.createElement('label');
+      label.className = 'opt';
+      
+      // أزلنا اسم المرحلة من جانب الصف لأنه لا يوجد سوى ابتدائي
+      const gradeName = `الصف ${g}`; 
+      
+      label.innerHTML = `<input type="checkbox" name="grade" value="${gradeName}"> ${gradeName}`;
+      
+      const newCheckbox = label.querySelector('input');
+      newCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+          this.setAttribute('checked', 'checked');
+        } else {
+          this.removeAttribute('checked');
+        }
+      });
+      
+      container.appendChild(label);
+    });
+  });
 }
 </script>
+
 </body>
 </html>
