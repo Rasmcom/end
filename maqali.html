@@ -505,6 +505,7 @@ async function buildA4Pdf(download){
 
   const { jsPDF } = window.jspdf;
   const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  pdf.setProperties({title:'استمارة متابعة إنهاء المناهج الدراسية',subject:'maqali-v3',creator:'rasmcom'});
   const width=210;
   const height=297;
   const imgData=rendered.toDataURL('image/jpeg',0.96);
