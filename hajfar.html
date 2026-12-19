@@ -70,7 +70,7 @@ body {
 .oh-text { flex:1; display:flex; flex-direction:column; align-items:flex-start; }
 .meta-inp.oh { text-align:right; margin:0; max-width:100%; width:100%; padding:0 2px; line-height:1.45; font-size:8.5pt; }
 .meta-inp.oh.lg { font-size:9pt; font-weight:900; }
-.yamal-logo { height:17mm; width:auto; max-width:30mm; object-fit:contain; display:block; }
+.yamal-logo { position:absolute; top:9mm; left:5.5mm; height:15mm; width:auto; max-width:24mm; object-fit:contain; display:block; z-index:3; }
 
 /* ══ TITLE ══ */
 .title-block { text-align: center; margin: 2px 0 1px; }
@@ -543,12 +543,13 @@ body.pdf-capture .divider {
 
 
 /* مسافات أصغر بين الأقسام والعناصر */
-body.pdf-capture .fgrid { gap: 3px 10px !important; }
+body.pdf-capture .fgrid { gap: 4px 12px !important; }
 body.pdf-capture .field { gap: 1px !important; }
-body.pdf-capture .sec { margin-top: 5px !important; margin-bottom: 0 !important; height: 21px !important; line-height: 18px !important; }
-body.pdf-capture .fi { min-height: 21px !important; height: 21px !important; line-height: 19px !important; }
-body.pdf-capture textarea.fi { min-height: 40px !important; height: 40px !important; line-height: 1.4 !important; }
-body.pdf-capture .opt, body.pdf-capture .ptile { min-height: 21px !important; height: 21px !important; }
+body.pdf-capture .sec { margin-top: 8px !important; margin-bottom: 0 !important; height: 24px !important; line-height: 21px !important; }
+body.pdf-capture .fi { min-height: 24px !important; height: 24px !important; line-height: 22px !important; font-size: 8.5pt !important; }
+body.pdf-capture .lbl { font-size: 8pt !important; }
+body.pdf-capture textarea.fi { min-height: 44px !important; height: 44px !important; line-height: 1.4 !important; }
+body.pdf-capture .opt, body.pdf-capture .ptile { min-height: 24px !important; height: 24px !important; }
 body.pdf-capture .greeting { margin-top: 3px !important; margin-bottom: 2px !important; }
 body.pdf-capture .divider { margin: 3px 0 !important; }
 body.pdf-capture .decl-sig { margin-top: 5px !important; }
@@ -557,12 +558,13 @@ body.pdf-capture #sigCanvas { height: 100px !important; }
 
 @media print {
 /* مسافات أصغر بين الأقسام والعناصر */
-.fgrid { gap: 3px 10px !important; }
+.fgrid { gap: 4px 12px !important; }
 .field { gap: 1px !important; }
-.sec { margin-top: 5px !important; margin-bottom: 0 !important; height: 21px !important; line-height: 18px !important; }
-.fi { min-height: 21px !important; height: 21px !important; line-height: 19px !important; }
-textarea.fi { min-height: 40px !important; height: 40px !important; line-height: 1.4 !important; }
-.opt, .ptile { min-height: 21px !important; height: 21px !important; }
+.sec { margin-top: 8px !important; margin-bottom: 0 !important; height: 24px !important; line-height: 21px !important; }
+.fi { min-height: 24px !important; height: 24px !important; line-height: 22px !important; font-size: 8.5pt !important; }
+.lbl { font-size: 8pt !important; }
+textarea.fi { min-height: 44px !important; height: 44px !important; line-height: 1.4 !important; }
+.opt, .ptile { min-height: 24px !important; height: 24px !important; }
 .greeting { margin-top: 3px !important; margin-bottom: 2px !important; }
 .divider { margin: 3px 0 !important; }
 .decl-sig { margin-top: 5px !important; }
@@ -837,9 +839,12 @@ cv.addEventListener('touchmove', e => {
 }, {passive: false});
 cv.addEventListener('touchend', () => drw = false);
 
+let sigMode = 'draw';   // 'draw' رسم التوقيع | 'type' كتابة الاسم
+function sigTyped(){ return sigMode === 'type'; }
 function clrSig(){ cx.clearRect(0, 0, cv.width, cv.height); document.getElementById('sigText').value = ''; }
 function swSig(t){
   document.querySelectorAll('.stab').forEach(b => b.classList.remove('on'));
+  sigMode = (t === 'draw') ? 'draw' : 'type';
   if(t === 'draw'){
     cv.style.display = 'block'; 
     document.getElementById('sigText').style.display = 'none';
@@ -874,7 +879,7 @@ function preparePrint(){
   printGrades.style.display = 'block';
 
   const txt = document.getElementById('sigText');
-  if(txt.style.display !== 'none' && txt.value.trim()){
+  if(sigTyped() && txt.value.trim()){
     cv.style.display = 'block';
     cx.clearRect(0, 0, cv.width, cv.height);
     cx.font = 'bold 22px Cairo, sans-serif';
@@ -890,8 +895,8 @@ function restoreScreen(){
   document.getElementById('gradeBoxes').style.display = 'flex';
   document.getElementById('printGrades').style.display = 'none';
 
-  const txt = document.getElementById('sigText');
-  if(txt.style.display !== 'none'){
+  // يُمسح ويُخفى مربع الرسم فقط في وضع «كتابة الاسم»؛ في وضع الرسم يبقى التوقيع كما هو
+  if(sigTyped()){
     cv.style.display = 'none';
     cx.clearRect(0, 0, cv.width, cv.height);
   }
