@@ -27,6 +27,13 @@ body{min-height:100vh;}
 .btn-primary{background:#145a32;}
 .btn-secondary{background:#0a2440;}
 .btn-danger{background:#c2410c;}
+.term-switch{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfd8dc;border-radius:8px;padding:4px 6px;font-family:'Cairo',sans-serif;}
+.term-switch .term-lbl{font-size:13px;font-weight:800;color:#0a2440;padding:0 4px;}
+.term-switch label{position:relative;cursor:pointer;}
+.term-switch input{position:absolute;opacity:0;pointer-events:none;}
+.term-switch span.opt{display:block;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:800;color:#145a32;background:#eef6f0;}
+.term-switch input:checked + span.opt{background:#145a32;color:#fff;}
+.term-switch input:focus-visible + span.opt{outline:2px solid #0a2440;outline-offset:1px;}
 .sheet{
   width:var(--page-w);
   height:var(--page-h);
@@ -123,6 +130,11 @@ textarea.fi{height:42px;resize:none;line-height:1.4;}
   <div class="actions">
     <button class="btn btn-primary" onclick="doPrint()">تنزيل PDF A4</button>
     <button class="btn btn-danger" onclick="clearSig()">مسح التوقيع</button>
+    <div class="term-switch" role="radiogroup" aria-label="الفصل الدراسي">
+      <span class="term-lbl">الفصل الدراسي:</span>
+      <label><input type="radio" name="termPick" value="الأول" onchange="setTerm(this.value)"><span class="opt">الأول</span></label>
+      <label><input type="radio" name="termPick" value="الثاني" onchange="setTerm(this.value)"><span class="opt">الثاني</span></label>
+    </div>
   </div>
 
   <div class="sheet-wrap">
@@ -136,7 +148,7 @@ textarea.fi{height:42px;resize:none;line-height:1.4;}
 
         <div class="title-block">
           <span class="title-main">استمارة متابعة إنهاء المناهج الدراسية</span>
-          <span class="title-sub">الفصل الدراسي الثاني - العام الدراسي ١٤٤٧هـ</span>
+          <span class="title-sub" id="termLine">الفصل الدراسي الأول - العام الدراسي ١٤٤٨هـ</span>
           <div class="divider"></div>
         </div>
 
@@ -285,6 +297,31 @@ textarea.fi{height:42px;resize:none;line-height:1.4;}
 const canvas=document.getElementById('sigCanvas');
 const ctx=canvas.getContext('2d');
 let drawing=false,lastX=0,lastY=0;
+
+// الفصل الدراسي والعام الدراسي
+function toArDigits(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+// العام الدراسي يبدأ في أغسطس، ويُسمّى بالسنة الهجرية (أم القرى) عند بدايته؛
+// فيبقى ١٤٤٨ حتى نهاية العام في يونيو ٢٠٢٧ ولو دخلت سنة ١٤٤٩ الهجرية قبل ذلك.
+function academicYear(now){
+  try{
+    const startY=now.getMonth()>=7?now.getFullYear():now.getFullYear()-1;
+    const parts=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric'}).formatToParts(new Date(startY,7,25));
+    const y=parseInt(parts.find(p=>p.type==='year').value,10);
+    return (y>1440&&y<1600)?y:1448;
+  }catch(e){return 1448;}
+}
+// الاختيار المبدئي: الفصل الأول من أغسطس حتى منتصف يناير، والثاني بعده
+function defaultTerm(now){
+  const m=now.getMonth(),d=now.getDate();
+  return (m>=7||(m===0&&d<17))?'الأول':'الثاني';
+}
+let currentTerm='الأول';
+function setTerm(term){
+  currentTerm=term;
+  document.getElementById('termLine').textContent='الفصل الدراسي '+term+' - العام الدراسي '+toArDigits(academicYear(new Date()))+'هـ';
+  document.querySelectorAll('input[name="termPick"]').forEach(r=>{r.checked=(r.value===term);});
+}
+setTerm(defaultTerm(new Date()));
 
 function setHijriDate(){
   try{
